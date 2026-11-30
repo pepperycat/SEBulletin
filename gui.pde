@@ -44,12 +44,11 @@ public void blueSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:blu
     redraw();
   }
   
-  
 } //_CODE_:blueSlider:379381:
 
 public void LengthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:lengthSlider:632522:
   //println("custom_slider4 - GCustomSlider >> GEvent." + event + " @ " + millis());
-  if (shapeClicked) {
+  if (!clickedShape.shapeType.equals("circle") && !clickedShape.shapeType.equals("null")) {
     clickedShape.lengthNum = lengthSlider.getValueF();
     redraw();
   }
@@ -58,27 +57,35 @@ public void LengthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:l
 
 public void WidthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:widthSlider:963333:
   //println("custom_slider5 - GCustomSlider >> GEvent." + event + " @ " + millis());
-  if (shapeClicked) {
+  if (!clickedShape.shapeType.equals("circle") && !clickedShape.shapeType.equals("null")) {
     clickedShape.widthNum = widthSlider.getValueF();
     redraw();
   }
 } //_CODE_:widthSlider:963333:
 
-public void RadiusSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:raidusSlider:229789:
-  println("custom_slider6 - GCustomSlider >> GEvent." + event + " @ " + millis());
-} //_CODE_:raidusSlider:229789:
+public void RadiusSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:radiusSlider:229789:
+  //println("custom_slider6 - GCustomSlider >> GEvent." + event + " @ " + millis());
+
+  if (clickedShape.shapeType.equals("circle")) {
+    clickedShape.diameter = radiusSlider.getValueF();
+    redraw();
+  }
+} //_CODE_:radiusSlider:229789:
 
 public void ShapeListClicked(GDropList source, GEvent event) { //_CODE_:shapeList:368629:
-  println("dropList1 - GDropList >> GEvent." + event + " @ " + millis());
+  //println("dropList1 - GDropList >> GEvent." + event + " @ " + millis());
   selectedShape = shapeList.getSelectedText();
   
   if( !selectedShape.equals("Shapes") && !selectedShape.equals("circle") ) {
-    allShapes.add(new Shape(allShapes.size(), selectedShape, center, autoLenWid, autoCol));
-    print(selectedShape);
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), selectedShape,
+                                center.copy(), autoLenWid.copy(), autoCol));
+    selectionOrder++;
   }
   
   else if (selectedShape.equals("circle")) {
-    allShapes.add(new Shape(allShapes.size(), selectedShape, center, autoRadius, autoCol));
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), selectedShape, 
+                                       center.copy(), autoRadius, autoCol));
+    selectionOrder++;
   }
   redraw();
 
@@ -158,11 +165,11 @@ public void createGUI(){
   widthSlider.setNumberFormat(G4P.DECIMAL, 2);
   widthSlider.setOpaque(false);
   widthSlider.addEventHandler(this, "WidthSliderClicked");
-  raidusSlider = new GCustomSlider(window1, 310, 100, 100, 40, "grey_blue");
-  raidusSlider.setLimits(50.0, 1.0, 100.0);
-  raidusSlider.setNumberFormat(G4P.DECIMAL, 2);
-  raidusSlider.setOpaque(false);
-  raidusSlider.addEventHandler(this, "RadiusSliderClicked");
+  radiusSlider = new GCustomSlider(window1, 310, 100, 100, 40, "grey_blue");
+  radiusSlider.setLimits(50.0, 1.0, 100.0);
+  radiusSlider.setNumberFormat(G4P.DECIMAL, 2);
+  radiusSlider.setOpaque(false);
+  radiusSlider.addEventHandler(this, "RadiusSliderClicked");
   shapeList = new GDropList(window1, 10, 20, 90, 140, 6, 10);
   shapeList.setItems(loadStrings("list_368629"), 0);
   shapeList.addEventHandler(this, "ShapeListClicked");
@@ -242,7 +249,7 @@ GCustomSlider greenSlider;
 GCustomSlider blueSlider; 
 GCustomSlider lengthSlider; 
 GCustomSlider widthSlider; 
-GCustomSlider raidusSlider; 
+GCustomSlider radiusSlider; 
 GDropList shapeList; 
 GDropList fontList; 
 GDropList bannerList; 
