@@ -1,7 +1,7 @@
 class Shape {
   
 ////////////////Fields
-  int sTag;
+  int shapeTag;
   String shapeType;
   PVector pos;
   float widthNum;
@@ -16,6 +16,7 @@ class Shape {
   
 //square, rect, triangle, and oval constructor
   Shape(int sTag, String type, PVector xy, PVector widlen, color c) {
+    this.shapeTag = sTag;
     this.shapeType = type;
     this.pos = xy;
     this.widthNum = widlen.x;
@@ -25,6 +26,7 @@ class Shape {
   
 //circle constructor
   Shape(int sTag, String type, PVector xy, float rad, color c) {
+    this.shapeTag = sTag;
     this.shapeType = type;
     this.pos = xy;
     this.diameter = rad*2;
