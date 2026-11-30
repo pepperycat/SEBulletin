@@ -93,30 +93,30 @@ void mouseClicked() {
   }
 }
 
-//go into allShapes -> change selectionNum of clickedShape to selectionorder.Size->  ->
-//in a for loop, for every item after the clickedShape, 
-//if a class's object's order is the same as increment, make it one less
-void updateOrder(String ElementType, int num) {
-  if ( ElementType.equals("Shape") ) {
-    clickedShape.order = selectionOrder;
-  for (Shape s : allShapes) {
-    if ( s.order > num);
-      s.order--;
-    }
+////go into allShapes -> change selectionNum of clickedShape to selectionorder.Size->  ->
+////in a for loop, for every item after the clickedShape, 
+////if a class's object's order is the same as increment, make it one less
+//void updateOrder(String ElementType, int num) {
+//  if ( ElementType.equals("Shape") ) {
+//    clickedShape.order = selectionOrder;
+//  for (Shape s : allShapes) {
+//    if ( s.order > num);
+//      s.order--;
+//    }
     
-  //for (Text t : allTexts) {
-  //  if ( t.order > num);
-  //    t.order--;
-  //  }
+//  //for (Text t : allTexts) {
+//  //  if ( t.order > num);
+//  //    t.order--;
+//  //  }
     
-  //for (Banner b : allBanners) {
-  //  if ( b.order > num);
-  //    b.order--;
-  //  }
+//  //for (Banner b : allBanners) {
+//  //  if ( b.order > num);
+//  //    b.order--;
+//  //  }
     
-  //}
+//  //}
   
-}
+//}
 
 void mouseDragged () {
   for (Shape s : allShapes) {
@@ -131,3 +131,4 @@ void mouseDragged () {
   clickedShape.pos.y = mouseY;
   redraw();
 }
+
