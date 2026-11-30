@@ -1,18 +1,25 @@
-// Need G4P library
 import g4p_controls.*;
-// You can remove the PeasyCam import if you are not using
-// the GViewPeasyCam control or the PeasyCam library.
+PVector center = new PVector(50, 50);
+PVector autoLenWid = new PVector(50,50);
+float autoRadius = 25;
+color autoCol = color(255,255,255);
+String selectedShape, selectedFont, selectedBanner;
 
+ArrayList<Shape> allShapes = new ArrayList<Shape>();
 
-void setup(){
-  size(480, 320);
+void setup() {
+  size(500,500);
+  background(0);
   createGUI();
-  background(230);
-  fill(0);
-  // Place your setup code here
-  
+  print(center);
 }
 
-void draw(){
-  circle(30,30,50);
+void draw() {
+  noLoop();
+  if (selectedShape != null) {
+    for (Shape s : allShapes){
+      s.drawShape();
+    }
+    noLoop();
+    }  
 }
