@@ -41,18 +41,27 @@ public void blueSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:blu
   if (shapeClicked) {
     color c = clickedShape.colour;
     clickedShape.colour = color(red(c), green(c), blueSlider.getValueF());
-  redraw();
+    redraw();
   }
   
   
 } //_CODE_:blueSlider:379381:
 
 public void LengthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:lengthSlider:632522:
-  println("custom_slider4 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  //println("custom_slider4 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (shapeClicked) {
+    clickedShape.lengthNum = lengthSlider.getValueF();
+    redraw();
+  }
+  
 } //_CODE_:lengthSlider:632522:
 
 public void WidthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:widthSlider:963333:
-  println("custom_slider5 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  //println("custom_slider5 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (shapeClicked) {
+    clickedShape.widthNum = widthSlider.getValueF();
+    redraw();
+  }
 } //_CODE_:widthSlider:963333:
 
 public void RadiusSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:raidusSlider:229789:
@@ -125,32 +134,32 @@ public void createGUI(){
   window1.setActionOnClose(G4P.KEEP_OPEN);
   window1.addDrawHandler(this, "win_draw1");
   redSlider = new GCustomSlider(window1, 140, 10, 100, 40, "grey_blue");
-  redSlider.setLimits(1.0, 0.0, 255.0);
+  redSlider.setLimits(100.0, 0.0, 255.0);
   redSlider.setNumberFormat(G4P.DECIMAL, 2);
   redSlider.setOpaque(false);
   redSlider.addEventHandler(this, "redSliderClicked");
   greenSlider = new GCustomSlider(window1, 141, 55, 100, 40, "grey_blue");
-  greenSlider.setLimits(1.0, 0.0, 255.0);
+  greenSlider.setLimits(100.0, 0.0, 255.0);
   greenSlider.setNumberFormat(G4P.DECIMAL, 2);
   greenSlider.setOpaque(false);
   greenSlider.addEventHandler(this, "greenSliderClicked");
   blueSlider = new GCustomSlider(window1, 140, 100, 100, 40, "grey_blue");
-  blueSlider.setLimits(1.0, 0.0, 255.0);
+  blueSlider.setLimits(100.0, 0.0, 255.0);
   blueSlider.setNumberFormat(G4P.DECIMAL, 2);
   blueSlider.setOpaque(false);
   blueSlider.addEventHandler(this, "blueSliderClicked");
   lengthSlider = new GCustomSlider(window1, 310, 55, 100, 40, "grey_blue");
-  lengthSlider.setLimits(1.0, 0.0, 100.0);
+  lengthSlider.setLimits(50.0, 1.0, 100.0);
   lengthSlider.setNumberFormat(G4P.DECIMAL, 2);
   lengthSlider.setOpaque(false);
   lengthSlider.addEventHandler(this, "LengthSliderClicked");
   widthSlider = new GCustomSlider(window1, 310, 10, 100, 40, "grey_blue");
-  widthSlider.setLimits(50.0, 0.0, 100.0);
+  widthSlider.setLimits(50.0, 1.0, 100.0);
   widthSlider.setNumberFormat(G4P.DECIMAL, 2);
   widthSlider.setOpaque(false);
   widthSlider.addEventHandler(this, "WidthSliderClicked");
   raidusSlider = new GCustomSlider(window1, 310, 100, 100, 40, "grey_blue");
-  raidusSlider.setLimits(50.0, 0.0, 100.0);
+  raidusSlider.setLimits(50.0, 1.0, 100.0);
   raidusSlider.setNumberFormat(G4P.DECIMAL, 2);
   raidusSlider.setOpaque(false);
   raidusSlider.addEventHandler(this, "RadiusSliderClicked");
