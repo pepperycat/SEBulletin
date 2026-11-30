@@ -40,22 +40,23 @@ class Shape {
   void drawShape() {
     fill(this.colour);
     float halfWidth = this.widthNum/2;
+    float halfLength = this.lengthNum/2;
     
     ////////////////////////SQUARE////////////////////////
     if (this.shapeType.equals("square")) {
-      rect(center.x - halfWidth, center.y - halfWidth, this.widthNum, this.lengthNum);
+      rect(center.x, center.y, this.widthNum, this.lengthNum);
     }
     
     ////////////////////////RECTANGLE////////////////////////
     if (this.shapeType.equals("rectangle")) {
-      rect(center.x - halfWidth, center.y - halfWidth, this.widthNum, this.lengthNum);
+      rect(center.x, center.y, this.widthNum, this.lengthNum);
     }
 
     ////////////////////////TRIANGLE////////////////////////
     if (this.shapeType.equals("triangle")) {
       //bottom left, top, bottom right
-      triangle(center.x - halfWidth, center.y + halfWidth, center.x, center.y - halfWidth,
-               center.x + halfWidth, center.y + halfWidth);
+      triangle(center.x - halfWidth, center.y + halfLength, center.x, center.y - halfLength,
+               center.x + halfWidth, center.y + halfLength);
     }
     
     ////////////////////////OVAL////////////////////////
