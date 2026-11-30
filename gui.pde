@@ -19,15 +19,32 @@ synchronized public void win_draw1(PApplet appc, GWinData data) { //_CODE_:windo
 } //_CODE_:window1:327065:
 
 public void redSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:redSlider:239466:
-  println("custom_slider1 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  //println("custom_slider1 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (shapeClicked) {
+  color c = clickedShape.colour;
+  clickedShape.colour = color(redSlider.getValueF(), green(c), blue(c));
+redraw();
+  }
 } //_CODE_:redSlider:239466:
 
 public void greenSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:greenSlider:597264:
-  println("custom_slider2 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  //println("custom_slider2 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (shapeClicked) {
+    color c = clickedShape.colour;
+    clickedShape.colour = color(red(c), greenSlider.getValueF(), blue(c));
+  redraw();
+  }
 } //_CODE_:greenSlider:597264:
 
 public void blueSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:blueSlider:379381:
-  println("custom_slider3 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  //println("custom_slider3 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (shapeClicked) {
+    color c = clickedShape.colour;
+    clickedShape.colour = color(red(c), green(c), blueSlider.getValueF());
+  redraw();
+  }
+  
+  
 } //_CODE_:blueSlider:379381:
 
 public void LengthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:lengthSlider:632522:
