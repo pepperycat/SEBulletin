@@ -3,7 +3,7 @@ PVector center = new PVector(50, 50);
 PVector autoLenWid = new PVector(50,50);
 float autoRadius = 25;
 color autoCol = color(255,255,255);
-String selectedShape, selectedFont, selectedBanner;
+String selectedShape, selectedFont, selectedBanner; 
 
 ArrayList<Shape> allShapes = new ArrayList<Shape>();
 Shape clickedShape;
@@ -18,7 +18,11 @@ void setup() {
 
 void draw() {
   noLoop();
+  
   if (selectedShape != null) {
+    background(0);
+    rectMode(CENTER);
+    ellipseMode(CENTER);
     for (Shape s : allShapes){
       s.drawShape();
     }
