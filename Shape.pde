@@ -1,6 +1,7 @@
 class Shape {
   
 ////////////////Fields
+  int order;
   int shapeTag;
   String shapeType;
   PVector pos;
@@ -9,28 +10,35 @@ class Shape {
   float diameter;
   color colour;
   Boolean isClicked;
+  float size; //temporary to calculate distance between mouse-click and shape
   
   
   
 ////////////////Constructors
   
 //square, rect, triangle, and oval constructor
-  Shape(int sTag, String type, PVector xy, PVector widlen, color c) {
+  Shape(int ord, int sTag, String type, PVector xy, PVector widlen, color c) {
+    this.order = ord;
     this.shapeTag = sTag;
     this.shapeType = type;
     this.pos = xy;
     this.widthNum = widlen.x;
     this.lengthNum = widlen.y;
     this.colour = c;
+    
+    this.size = 50; //temporary
   }
   
 //circle constructor
-  Shape(int sTag, String type, PVector xy, float rad, color c) {
+  Shape(int ord, int sTag, String type, PVector xy, float rad, color c) {
+    this.order = ord;
     this.shapeTag = sTag;
     this.shapeType = type;
     this.pos = xy;
     this.diameter = rad*2;
     this.colour = c;
+    
+    this.size = 50; //temporary
   }
 
 
@@ -44,30 +52,30 @@ class Shape {
     
     ////////////////////////SQUARE////////////////////////
     if (this.shapeType.equals("square")) {
-      rect(center.x, center.y, this.widthNum, this.lengthNum);
+      rect(this.pos.x, this.pos.y, this.widthNum, this.lengthNum);
     }
     
     ////////////////////////RECTANGLE////////////////////////
     if (this.shapeType.equals("rectangle")) {
-      rect(center.x, center.y, this.widthNum, this.lengthNum);
+      rect(this.pos.x, this.pos.y, this.widthNum, this.lengthNum);
     }
 
     ////////////////////////TRIANGLE////////////////////////
     if (this.shapeType.equals("triangle")) {
       //bottom left, top, bottom right
-      triangle(center.x - halfWidth, center.y + halfLength, center.x, center.y - halfLength,
-               center.x + halfWidth, center.y + halfLength);
+      triangle(this.pos.x - halfWidth, this.pos.y + halfLength, this.pos.x, this.pos.y - halfLength,
+               this.pos.x + halfWidth, this.pos.y + halfLength);
     }
     
     ////////////////////////OVAL////////////////////////
     if (this.shapeType.equals("oval")) {
-      ellipse(center.x, center.y, this.widthNum, this.lengthNum);
+      ellipse(this.pos.x, this.pos.y, this.widthNum, this.lengthNum);
     }
     
     ////////////////////////CIRCLE////////////////////////
     if (this.shapeType.equals("circle")) {
-      circle(center.x, center.y, this.diameter);
-      //circle(center.x, center.y, 500);
+      circle(this.pos.x, this.pos.y, this.diameter);
+      //circle(this.pos.x, this.pos.y, 500);
     }
     
   }
