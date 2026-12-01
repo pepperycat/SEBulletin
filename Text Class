@@ -1,0 +1,48 @@
+class Text {
+  // Fields
+  PVector pos;
+  String typing = "";
+  PFont f;
+  int size;
+  color c;
+  int textTag;
+  int selectionOrder;
+  
+  // Constructor
+ 
+  Text(int s, color co, int t, String font) {
+    this.pos = new PVector(100, 100);
+    this.size = s;
+    this.c = co;
+    this.textTag = t;
+    this.f = createFont(font, this.size);
+  }
+ 
+  void drawMe() {
+    //fill(0, 255, 0);
+    //rect(this.pos.x, this.pos.y - this.size, this.size/1.5 * this.typing.length(), this.size + 5);
+    //circle(this.pos.x, this.pos.y, 15);
+    
+    fill(this.c);
+    textFont(this.f);
+    text(this.typing, this.pos.x, this.pos.y);
+  }
+  void keyPressed() {
+    if(key == BACKSPACE) {
+      int L = this.typing.length();
+      if (L > 0)
+        this.typing = this.typing.substring(0, L - 1);
+    }
+   
+    else if(key == CODED) {
+    //hey
+    }
+   
+    else
+      this.typing = this.typing + key;
+     
+   redraw();
+   
+  }
+  
+}
