@@ -1,0 +1,34 @@
+class Text {
+  // Fields
+  PVector pos;
+  String typing = "";
+  PFont font;
+  float size;
+  color colour;
+  int textTag;
+  int selectionOrder;
+  
+  
+  // Constructor
+ 
+  Text(String typing, float s, color co, int t, String f) {
+    this.pos = new PVector(100, 100);
+    this.typing = typing;
+    this.size = s;
+    this.colour = co;
+    this.textTag = t;
+    this.font = createFont(f, this.size);
+  }
+ 
+  void drawMe() {
+    //fill(0, 255, 0);
+    //rect(this.pos.x, this.pos.y - this.size, this.size/1.5 * this.typing.length(), this.size + 5);
+    //circle(this.pos.x, this.pos.y, 15);
+    
+    fill(this.colour);
+    textFont(this.font);
+    text(this.typing, this.pos.x, this.pos.y);
+  }
+
+  
+}
