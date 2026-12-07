@@ -5,6 +5,7 @@ PVector shapeCenter = new PVector(50, 50);  // where the shapes spawn
 PVector imageCenter = new PVector(130, 50); // where the images spawn
 PVector autoLenWid = new PVector(50,50);    // initial shape size
 float autoRadius = 25;                      // initial circle radius
+float autoSize = 10;
 color backgroundCol = color(167,230,230);   // initial background colour
 color white = color(255);                   // initial shape colour
 color black = color(0);                     // initial text colour
