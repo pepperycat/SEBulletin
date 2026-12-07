@@ -17,6 +17,8 @@ ArrayList<PImage> initialImages = new ArrayList<PImage>(); //all images as in th
 ArrayList<Image> allImages = new ArrayList<Image>();   //all image class objects
 ArrayList<Shape> allShapes = new ArrayList<Shape>();   //all shape class objects
 ArrayList<Text> allTexts = new ArrayList<Text>();      //all text class objects
+ArrayList<Banner> allBanners = new ArrayList<Banner>();
+
 
 Shape clickedShape;   //the shape that is being edited
 Text clickedText;     //the text that is being edited
@@ -84,6 +86,16 @@ void draw() {
     for (Text t : allTexts){
       t.drawText();
     }
+  }
+
+
+ if (selectedBanner != null) {
+
+    rectMode(CORNER);
+    for (Banner b : allBanners){
+      b.drawBanner();
+    }
+    noLoop();
   }
   
   if (allImages.size() >= 0) {
