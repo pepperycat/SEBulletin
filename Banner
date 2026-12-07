@@ -1,0 +1,56 @@
+class Banner {
+  
+////////////////Fields
+  float xPos;
+  float yPos;
+  float lengthBoard;
+  color colour;
+  float size; //temporary to calculate distance between mouse-click and shape
+  String bannerType;
+  
+  
+////////////////Constructors
+  
+//Banner Constructor
+  Banner(color c, float size, String bt) {
+    this.xPos = 0;
+    this.yPos = 0;
+    this.lengthBoard = height - xBoard;
+    this.colour = c;
+    this.bannerType = bt;
+    this.size = 10; //temporary
+  }
+  
+////////////////Methods
+  void drawBanner() {
+
+    if (this.bannerType.equals("banner1")) {
+      int cols = round(this.lengthBoard/size); //Number of squares per column, rounded so that it is integer
+      int rows = round(width/size); //Number of squares per row
+      int blackOrWhite = 1;
+
+
+      for(int r = 0; r < rows; r++) {  
+          if(blackOrWhite == 1) {
+            fill(0, 0, 0);
+          } else {
+            fill(255, 255, 255);
+          }
+          square(this.xPos + size*r, this.yPos, size);
+          blackOrWhite *= -1;
+      }
+      
+      for(int c = 0; c < cols; c++) {  
+          if(blackOrWhite == 1) {
+            fill(0, 0, 0);
+          } else {
+            fill(255, 255, 255);
+          }
+          square(this.xPos, this.yPos+size*c, size);
+          blackOrWhite *= -1;
+      }
+      
+      
+    }
+  }
+}
