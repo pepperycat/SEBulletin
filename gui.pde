@@ -19,25 +19,57 @@ synchronized public void win_draw1(PApplet appc, GWinData data) { //_CODE_:windo
 } //_CODE_:window1:327065:
 
 public void redSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:redSlider:239466:
-  //println("custom_slider1 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (backgroundClicked) {
+    color c = backgroundCol;
+    backgroundCol = color(redSlider.getValueF(), green(c), blue(c));
+    redraw();
+  }
+  
   if (shapeClicked) {
-  color c = clickedShape.colour;
-  clickedShape.colour = color(redSlider.getValueF(), green(c), blue(c));
-redraw();
+    color c = clickedShape.colour;
+    clickedShape.colour = color(redSlider.getValueF(), green(c), blue(c));
+    redraw();
+  }
+  
+  if (textClicked) {
+    color c = clickedText.colour;
+    clickedText.colour = color(redSlider.getValueF(), green(c), blue(c));
+    redraw();
   }
 } //_CODE_:redSlider:239466:
 
 public void greenSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:greenSlider:597264:
   //println("custom_slider2 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (backgroundClicked) {
+    color c = backgroundCol;
+    backgroundCol = color(red(c), greenSlider.getValueF(), blue(c));
+    redraw();
+    println(green(backgroundCol));
+  }
+  
   if (shapeClicked) {
+    println("yoyoyo");
     color c = clickedShape.colour;
     clickedShape.colour = color(red(c), greenSlider.getValueF(), blue(c));
-  redraw();
+    redraw();
   }
+  
+  if (textClicked) {
+    color c = clickedText.colour;
+    clickedText.colour = color(red(c), greenSlider.getValueF(), blue(c));
+    redraw();
+  }
+  
 } //_CODE_:greenSlider:597264:
 
 public void blueSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:blueSlider:379381:
   //println("custom_slider3 - GCustomSlider >> GEvent." + event + " @ " + millis());
+  if (backgroundClicked) {
+    color c = backgroundCol;
+    backgroundCol = color(red(c), green(c), blueSlider.getValueF());
+    redraw();
+  }
+  
   if (shapeClicked) {
     color c = clickedShape.colour;
     clickedShape.colour = color(red(c), green(c), blueSlider.getValueF());
@@ -54,8 +86,15 @@ public void blueSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:blu
 
 public void LengthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:lengthSlider:632522:
   //println("custom_slider4 - GCustomSlider >> GEvent." + event + " @ " + millis());
-  if (!clickedShape.shapeType.equals("circle") && !clickedShape.shapeType.equals("null")) {
-    clickedShape.lengthNum = lengthSlider.getValueF();
+  if (shapeClicked) {
+    if (!clickedShape.shapeType.equals("circle") && !clickedShape.shapeType.equals("null")) {
+      clickedShape.lengthNum = lengthSlider.getValueF();
+    }
+    redraw();
+  }
+  
+  else if (imageClicked) {
+    clickedImage.lengthNum = lengthSlider.getValueF();
     redraw();
   }
   
@@ -63,10 +102,24 @@ public void LengthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:l
 
 public void WidthSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:widthSlider:963333:
   //println("custom_slider5 - GCustomSlider >> GEvent." + event + " @ " + millis());
-  if (!clickedShape.shapeType.equals("circle") && !clickedShape.shapeType.equals("null")) {
-    clickedShape.widthNum = widthSlider.getValueF();
+  if (textClicked) {
+    clickedText.size = widthSlider.getValueF(); 
+    clickedText.font = createFont(clickedText.fontName, clickedText.size);
     redraw();
   }
+  
+  else if (shapeClicked) {
+    if (!clickedShape.shapeType.equals("circle") && !clickedShape.shapeType.equals("null")) {
+      clickedShape.widthNum = widthSlider.getValueF();
+    }
+    redraw();
+  }
+  
+  else if (imageClicked) {
+    clickedImage.widthNum = widthSlider.getValueF();
+    redraw();
+  }
+  
 } //_CODE_:widthSlider:963333:
 
 public void RadiusSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:radiusSlider:229789:
@@ -81,44 +134,77 @@ public void RadiusSliderClicked(GCustomSlider source, GEvent event) { //_CODE_:r
 public void ShapeListClicked(GDropList source, GEvent event) { //_CODE_:shapeList:368629:
   //println("dropList1 - GDropList >> GEvent." + event + " @ " + millis());
   selectedShape = shapeList.getSelectedText();
+
   
   if( !selectedShape.equals("Shapes") && !selectedShape.equals("circle") ) {
     allShapes.add(new Shape(selectionOrder, allShapes.size(), selectedShape,
-                                center.copy(), autoLenWid.copy(), autoCol));
-    selectionOrder++;
+                                shapeCenter.copy(), autoLenWid.copy(), white));
+
   }
   
   else if (selectedShape.equals("circle")) {
     allShapes.add(new Shape(selectionOrder, allShapes.size(), selectedShape, 
-                                       center.copy(), autoRadius, autoCol));
-    selectionOrder++;
+                                       shapeCenter.copy(), autoRadius, white));
+
   }
+  
+  selectionOrder++;
+  clickedShape = allShapes.get(allShapes.size() - 1);
+  shapeClicked = true;
+  imageClicked = false;
+  textClicked = false;
   redraw();
 
 } //_CODE_:shapeList:368629:
 
 public void fontListClicked(GDropList source, GEvent event) { //_CODE_:fontList:517052:
   //println("dropList2 - GDropList >> GEvent." + event + " @ " + millis());
+    
   if ( textClicked ) {
     selectedFont = fontList.getSelectedText();
     clickedText.font = createFont(selectedFont, clickedText.size);
     redraw();
   }
 
-  
-  
 } //_CODE_:fontList:517052:
 
 public void bannerListClicked(GDropList source, GEvent event) { //_CODE_:bannerList:917459:
-  println("dropList3 - GDropList >> GEvent." + event + " @ " + millis());
-} //_CODE_:bannerList:917459:
+  selectedBanner = bannerList.getSelectedText();
+  dasBanner.bannerType = selectedBanner;
+  redraw();
+  
+  //if allBanners.size>
+  
+} //_CODE_:bannerList:917459:} //_CODE_:bannerList:917459:
 
 public void widthChanged(GTextField source, GEvent event) { //_CODE_:xDimension:717097:
-  println("yDimension - GTextField >> GEvent." + event + " @ " + millis());
+  String input = xDimension.getText();
+
+  try {
+    xBoard =  int(input);
+  } catch (Exception e) {
+    println("a string has been entered");
+  }
+  
+  if (xBoard == int(input)) {
+    surface.setSize(xBoard, yBoard+100);  
+  }
+  redraw();
 } //_CODE_:xDimension:717097:
 
 public void heightChanged(GTextField source, GEvent event) { //_CODE_:yDimension:928426:
-  println("yDimension - GTextField >> GEvent." + event + " @ " + millis());
+  String input = yDimension.getText();
+  
+  try {
+    yBoard =  int(input);
+  } catch (Exception e) {
+    println("a string has been entered");
+  }
+  
+  if (yBoard == int(input)) {
+    surface.setSize(xBoard, yBoard+100);  
+  }
+  redraw();
 } //_CODE_:yDimension:928426:
 
 public void templateListClicked(GDropList source, GEvent event) { //_CODE_:templateList:976152:
@@ -126,32 +212,72 @@ public void templateListClicked(GDropList source, GEvent event) { //_CODE_:templ
 } //_CODE_:templateList:976152:
 
 public void deleteButtonClicked(GButton source, GEvent event) { //_CODE_:deleteButton:293897:
-  println("deleteButton - GButton >> GEvent." + event + " @ " + millis());
+  //if (shapeSelected) {
+    allShapes.remove(clickedShape);
+  //}
+
+
+
+
+
 } //_CODE_:deleteButton:293897:
 
 public void clearButtonClicked(GButton source, GEvent event) { //_CODE_:clearButton:635658:
-  println("button1 - GButton >> GEvent." + event + " @ " + millis());
-} //_CODE_:clearButton:635658:
+  allShapes.clear();
+  allTexts.clear();
+  allImages.clear();
+  selectionOrder = 0;
+  allTexts.add(new Text(selectionOrder ,"", autoLenWid.x, black, allTexts.size(), autoFont));
+  clickedText = allTexts.get(0);
+  userTexts.setText("");
+  shapeClicked = false;
+  textClicked = false;
+  elementBeingDragged = false;
+  selectedShape = null;
+  selectedFont = null; 
+  selectedBanner = null;
+  redraw();
 
-public void boardNameTextClicked(GTextField source, GEvent event) { //_CODE_:boardNameText:807698:
-  println("boardNameText - GTextField >> GEvent." + event + " @ " + millis());
-} //_CODE_:boardNameText:807698:
+
+} //_CODE_:clearButton:635658:
 
 public void exportButtonClicked(GButton source, GEvent event) { //_CODE_:exportButton:298792:
   println("exportButton - GButton >> GEvent." + event + " @ " + millis());
 } //_CODE_:exportButton:298792:
 
-public void textFieldChanged(GTextField source, GEvent event) { //_CODE_:textField:374617:
-  //println("textField - GTextField >> GEvent." + event + " @ " + millis());
-  String typing = textField.getText();
-  //allTexts.add(new Text(typing, autoLenWid.x, autoCol, allTexts.size(), autoFont));
-  allTexts.get(0).typing = typing;
-  println(allTexts.size());
-  println("text is:", typing);
+public void textChanged(GTextField source, GEvent event) { //_CODE_:userTexts:374617:
+  textClicked = true;
+  shapeClicked = false;
+  backgroundClicked = false;
+  imageClicked = false;
+  clickedText = allTexts.get(allTexts.size() - 1);
+  clickedText.typing = userTexts.getText();
+  redraw();
+
+} //_CODE_:userTexts:374617:
+
+public void imageListClicked(GDropList source, GEvent event) { //_CODE_:imageList:908332:
+  //println("imageList - GDropList >> GEvent." + event + " @ " + millis());
+  if (initialImages.get(0) instanceof PImage) {
+  }
+  try {
+    selectedImage = int(imageList.getSelectedText());
+    println(selectedImage);
+    allImages.add(new Image(selectionOrder, initialImages.get(selectedImage), imageCenter.copy(), autoLenWid.copy()));
+  }catch (Exception e) {
+    
+  }
   
+  selectionOrder++;
+  clickedImage = allImages.get(allImages.size() - 1);
+  imageClicked = true;
+  shapeClicked = false;
+  textClicked = false;
+  backgroundClicked = false;
   redraw();
   
-} //_CODE_:textField:374617:
+  
+} //_CODE_:imageList:908332:
 
 
 
@@ -199,7 +325,7 @@ public void createGUI(){
   shapeList = new GDropList(window1, 10, 20, 90, 140, 6, 10);
   shapeList.setItems(loadStrings("list_368629"), 0);
   shapeList.addEventHandler(this, "ShapeListClicked");
-  fontList = new GDropList(window1, 10, 65, 90, 100, 4, 10);
+  fontList = new GDropList(window1, 10, 80, 90, 100, 4, 10);
   fontList.setItems(loadStrings("list_517052"), 0);
   fontList.addEventHandler(this, "fontListClicked");
   bannerList = new GDropList(window1, 10, 110, 90, 100, 4, 10);
@@ -250,23 +376,23 @@ public void createGUI(){
   deleteButton.setText("Delete");
   deleteButton.setLocalColorScheme(GCScheme.RED_SCHEME);
   deleteButton.addEventHandler(this, "deleteButtonClicked");
-  clearButton = new GButton(window1, 311, 155, 60, 30);
+  clearButton = new GButton(window1, 311, 155, 60, 31);
   clearButton.setText("Clear");
   clearButton.setLocalColorScheme(GCScheme.RED_SCHEME);
   clearButton.addEventHandler(this, "clearButtonClicked");
-  titleLabel = new GLabel(window1, 115, 199, 80, 20);
+  titleLabel = new GLabel(window1, 115, 200, 80, 20);
   titleLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
-  titleLabel.setText("Name Board:");
+  titleLabel.setText("Enter Text:");
   titleLabel.setOpaque(false);
-  boardNameText = new GTextField(window1, 200, 200, 120, 30, G4P.SCROLLBARS_NONE);
-  boardNameText.setOpaque(true);
-  boardNameText.addEventHandler(this, "boardNameTextClicked");
   exportButton = new GButton(window1, 350, 195, 60, 30);
   exportButton.setText("Export");
   exportButton.addEventHandler(this, "exportButtonClicked");
-  textField = new GTextField(window1, 155, 224, 120, 30, G4P.SCROLLBARS_NONE);
-  textField.setOpaque(true);
-  textField.addEventHandler(this, "textFieldChanged");
+  userTexts = new GTextField(window1, 200, 195, 120, 30, G4P.SCROLLBARS_NONE);
+  userTexts.setOpaque(true);
+  userTexts.addEventHandler(this, "textChanged");
+  imageList = new GDropList(window1, 10, 50, 90, 180, 8, 10);
+  imageList.setItems(loadStrings("list_908332"), 0);
+  imageList.addEventHandler(this, "imageListClicked");
   window1.loop();
 }
 
@@ -296,6 +422,6 @@ GDropList templateList;
 GButton deleteButton; 
 GButton clearButton; 
 GLabel titleLabel; 
-GTextField boardNameText; 
 GButton exportButton; 
-GTextField textField; 
+GTextField userTexts; 
+GDropList imageList; 
