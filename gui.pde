@@ -110,7 +110,12 @@ public void fontListClicked(GDropList source, GEvent event) { //_CODE_:fontList:
 } //_CODE_:fontList:517052:
 
 public void bannerListClicked(GDropList source, GEvent event) { //_CODE_:bannerList:917459:
-  println("dropList3 - GDropList >> GEvent." + event + " @ " + millis());
+    selectedBanner = bannerList.getSelectedText();
+
+    if(selectedBanner.equals("banner1")) {
+      print("Sfdsd");
+      allBanners.add(new Banner (autoCol, autoSize, "banner1"));
+    }
 } //_CODE_:bannerList:917459:
 
 public void widthChanged(GTextField source, GEvent event) { //_CODE_:xDimension:717097:
