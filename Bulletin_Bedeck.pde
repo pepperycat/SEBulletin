@@ -5,6 +5,7 @@ PVector shapeCenter = new PVector(50, 50);  // where the shapes spawn
 PVector imageCenter = new PVector(130, 50); // where the images spawn
 PVector autoLenWid = new PVector(50,50);    // initial shape size
 float autoRadius = 25;                      // initial circle radius
+float autoSize = 10;
 color backgroundCol = color(167,230,230);   // initial background colour
 color white = color(255);                   // initial shape colour
 color black = color(0);                     // initial text colour
@@ -14,9 +15,10 @@ int selectedImage;   //I forgot our lesson on importing data files so this gon' 
 
 ArrayList<PImage> initialImages = new ArrayList<PImage>(); //all images as in the files
 
-ArrayList<Image> allImages = new ArrayList<Image>();   //all image class objects
-ArrayList<Shape> allShapes = new ArrayList<Shape>();   //all shape class objects
-ArrayList<Text> allTexts = new ArrayList<Text>();      //all text class objects
+ArrayList<Image> allImages = new ArrayList<Image>();    //all image class objects
+ArrayList<Shape> allShapes = new ArrayList<Shape>();    //all shape class objects
+ArrayList<Text> allTexts = new ArrayList<Text>();       //all text class objects
+Banner dasBanner = new Banner (white, autoSize, "not selected"); //Make one banner
 
 Shape clickedShape;   //the shape that is being edited
 Text clickedText;     //the text that is being edited
@@ -57,6 +59,7 @@ void setup() {
   allTexts.add(new Text(0 ,"", autoLenWid.x, black, allTexts.size(), autoFont));
   clickedText = allTexts.get(0);
   textClicked = true;
+
 }
 
 
@@ -72,7 +75,6 @@ void draw() {
   if (selectedShape != null) {
     rectMode(CENTER);                  //rectangle center is at parameter coordinates
     ellipseMode(CENTER);               //oval's center is parameter coordinates
-    
     for (Shape s : allShapes){
       s.drawShape();
     }
@@ -91,6 +93,13 @@ void draw() {
     for (Image i : allImages){
       i.drawImage();
     }
+  }
+  
+ //if (!dasBanner.bannerType.equals("not selected")) {
+ if (selectedBanner != null) {
+   rectMode(CORNER);
+   dasBanner.drawBanner();
+   noLoop();
   }
 }
 
