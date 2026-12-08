@@ -258,7 +258,7 @@ public void textChanged(GTextField source, GEvent event) { //_CODE_:userTexts:37
   shapeClicked = false;
   backgroundClicked = false;
   imageClicked = false;
-  clickedText = allTexts.get(allTexts.size() - 1);
+  //clickedText = allTexts.get(allTexts.size() - 1); I think this works better
   clickedText.typing = userTexts.getText();
   redraw();
 
