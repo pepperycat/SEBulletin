@@ -246,6 +246,14 @@ public void exportButtonClicked(GButton source, GEvent event) { //_CODE_:exportB
 } //_CODE_:exportButton:298792:
 
 public void textChanged(GTextField source, GEvent event) { //_CODE_:userTexts:374617:
+  if (event == GEvent.ENTERED) {
+    textClicked = false;
+    allTexts.add(new Text(selectionOrder ,"", autoLenWid.x, black, allTexts.size(), autoFont));
+    selectionOrder++;
+    userTexts.setText("");
+    clickedText = allTexts.get(allTexts.size() - 1);
+  }
+
   textClicked = true;
   shapeClicked = false;
   backgroundClicked = false;
