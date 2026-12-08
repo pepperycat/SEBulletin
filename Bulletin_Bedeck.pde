@@ -29,6 +29,7 @@ Image clickedImage;   //the image that is being edited
 // if a(n) shape/text/image/background has been clicked
 boolean shapeClicked, textClicked, imageClicked, backgroundClicked;
 boolean elementBeingDragged; //if a(n) shape/text/image/ is being dragged
+boolean fontChanged;
 
 ////important! every class should have this field so that selecting overlapping elements won't cause confusion
 int selectionOrder; //I'll probably change the name of this to "numLayers" - Humble
