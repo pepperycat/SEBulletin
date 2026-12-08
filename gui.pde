@@ -127,7 +127,104 @@ public void heightChanged(GTextField source, GEvent event) { //_CODE_:yDimension
 } //_CODE_:yDimension:928426:
 
 public void templateListClicked(GDropList source, GEvent event) { //_CODE_:templateList:976152:
-  println("templateList - GDropList >> GEvent." + event + " @ " + millis());
+  if(templateList.getSelectedText().equals("template1")) {
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "circle",
+                                new PVector(250, 400), 100, color(255)));
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "circle",
+                                new PVector(250, 250), 50, color(255)));
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "circle",
+                                new PVector(250, 165), 35, color(255)));
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "oval",
+                                new PVector(237, 160), new PVector(10, 20), color(0)));
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "oval",
+                                new PVector(263, 160), new PVector(10, 20), color(0)));
+    selectionOrder++;
+    
+    int xButtons = 215;
+    for(int i = 0; i < 8; i++) {
+      allShapes.add(new Shape(selectionOrder, allShapes.size(), "circle",
+                                  new PVector(250, xButtons), 5, color(0)));
+      selectionOrder++;
+      if(i == 2)
+        xButtons += 35;
+      
+      else
+        xButtons += 30;
+    }
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "rectangle",
+                                new PVector(175, 250), new PVector(50, 10), color(137, 81, 41)));
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "rectangle",
+                                new PVector(325, 250), new PVector(50, 10), color(137, 81, 41)));
+    selectionOrder++;
+    
+    Text thisText = new Text(selectionOrder, "Winter Jam!", 30, color(255), allTexts.size(), "Arial");
+    allTexts.add(thisText);
+    thisText.pos.x = 250;
+    thisText.pos.y = 50;
+    
+    selectionOrder++;
+  }
+  
+  else if(templateList.getSelectedText().equals("template2")) {
+    xBoard = 700;
+    yBoard = 700;
+    Text thisText = new Text(selectionOrder, "Geometry Class", 30, color(0), allTexts.size(), "Arial");
+    allTexts.add(thisText);
+    thisText.pos.x = 250;
+    thisText.pos.y = 50;
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "circle", new PVector(200, 200), 37.5, color(17, 160, 200)));
+    selectionOrder++;
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "rectangle", new PVector(200, 200), new PVector(75, 0), color(0)));
+    selectionOrder++;
+    
+    thisText = new Text(selectionOrder, "Diameter is 75 units", 20, color(0), allTexts.size(), "Arial");
+    allTexts.add(thisText);
+    thisText.pos.x = 200;
+    thisText.pos.y = 250;
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "triangle", new PVector(300, 400), new PVector(100, 45), color(255, 0, 255)));
+    selectionOrder++;
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "rectangle", new PVector(300, 400), new PVector(0,45), color(0)));
+    selectionOrder++;
+    
+    thisText = new Text(selectionOrder, "45 units", 10, color(0), allTexts.size(), "Arial");
+    allTexts.add(thisText);
+    thisText.pos.x = 320;
+    thisText.pos.y = 415;
+    selectionOrder++;
+    
+    thisText = (new Text(selectionOrder, "100 units", 15, color(0), allTexts.size(), "Arial"));
+    allTexts.add(thisText);
+    thisText.pos.x = 300;
+    thisText.pos.y = 427;
+    selectionOrder++;
+    
+    thisText = (new Text(selectionOrder, "Area = base times height all divided by 2", 20, color(0), allTexts.size(), "times new roman"));
+    allTexts.add(thisText);
+    thisText.pos.x = 300;
+    thisText.pos.y = 350;
+    selectionOrder++;
+    
+    allShapes.add(new Shape(selectionOrder, allShapes.size(), "rectangle", new PVector(250, 250), new PVector(500,0), color(0)));
+    selectionOrder++;
+    xBoard += 200;
+    yBoard += 200;
+    redraw();
+  }
 } //_CODE_:templateList:976152:
 
 public void deleteButtonClicked(GButton source, GEvent event) { //_CODE_:deleteButton:293897:
