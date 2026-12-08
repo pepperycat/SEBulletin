@@ -23,13 +23,68 @@ class Banner {
   
 ////////////////Methods
   void drawBanner() {
+    rectMode(CORNER);
     this.lengthBoard = yBoard-100;
     
-    if (this.bannerType.equals("banner1")) {
+    if (this.bannerType.equals("Checkers")) {
       int cols = round(yBoard/size); //Number of squares per column, rounded so that it is integer
       int rows = round(width/this.size); //Number of squares per row
       int blackOrWhite = 1;
 
+
+      for(int r = 0; r < rows; r++) {  
+        if(blackOrWhite == 1) {
+          fill(0);
+          square(size*r, 100, size);
+          fill(255);
+          square(size*r, height-size, size);
+        } else {
+          fill(255);
+          square(size*r, 100, size);
+          fill(0);
+          square(size*r, height-size, size);
+        }
+        blackOrWhite *= -1;
+      }
+      
+      for(int c = 0; c < cols; c++) {  
+        if(blackOrWhite == 1) {
+          fill(0);
+          square(this.xPos, 100+size*c, size);
+          fill(255);
+          square(width-size, 100+size*c, size);
+        } else {
+          fill(255);
+          square(this.xPos, 100+size*c, size);
+          fill(0);
+          square(width-size, 100+size*c, size);
+        }
+        blackOrWhite *= -1;
+      }
+      
+      
+    }
+
+
+    if (this.bannerType.equals("Rainbow")) { 
+      rectMode(CENTER);
+      int rbSize = int(size/5);
+      color[] rbowColours =  {color(255, 0, 0), color(255, 127, 0), color(255, 255, 0),
+                              color(0, 255, 0), color(0, 0, 255),
+                              color(75, 0, 130), color(148, 0, 211)};
+      int count = 0;
+      while (count < 7){
+          fill(rbowColours[count]);
+          rect(rbSize/2 + count*rbSize, 100 + lengthBoard/2, rbSize, lengthBoard - count*rbSize*2);
+          rect(width/2, 100 + rbSize/2 + count*rbSize, width - count*rbSize*2, rbSize);
+          rect(width-(rbSize/2 + count*rbSize), 100 + lengthBoard/2, rbSize, lengthBoard - count*rbSize*2);
+          rect(width/2, height - (rbSize/2 + count*rbSize), width - count*rbSize*2, rbSize);
+            count++;
+
+      }
+    }
+  }
+}
 
       for(int r = 0; r < rows; r++) {  
         if(blackOrWhite == 1) {
