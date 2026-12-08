@@ -10,6 +10,7 @@ color backgroundCol = color(167,230,230);   // initial background colour
 color white = color(255);                   // initial shape colour
 color black = color(0);                     // initial text colour
 String autoFont = "arial";                  // initial text font
+String textFont;
 String selectedShape, selectedFont, selectedBanner;   //option selected in drop-down list
 int selectedImage;   //I forgot our lesson on importing data files so this gon' have to be an int for now. unless y'all know how to fix
 
