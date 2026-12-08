@@ -99,9 +99,13 @@ public void ShapeListClicked(GDropList source, GEvent event) { //_CODE_:shapeLis
 
 public void fontListClicked(GDropList source, GEvent event) { //_CODE_:fontList:517052:
   //println("dropList2 - GDropList >> GEvent." + event + " @ " + millis());
+  fontChanged = true;  
   if ( textClicked ) {
-    selectedFont = fontList.getSelectedText();
-    clickedText.font = createFont(selectedFont, clickedText.size);
+    selectedFontType = fontList.getSelectedText();
+    clickedText.fontName = selectedFontType;
+    textFont = fontList.getSelectedText();
+    //print(textFont);
+    clickedText.changeFont();
     redraw();
   }
 
