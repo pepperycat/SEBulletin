@@ -29,6 +29,15 @@ class Text {
     textFont(this.font);
     text(this.typing, this.pos.x, this.pos.y);
   }
-
   
+  void changeFont() {
+    if (fontChanged == true && clickedText == this) {
+      this.fontName = selectedFontType;
+      this.font = createFont(this.fontName, this.size);
+      textFont = this.fontName;
+      this.drawText();
+      fontChanged = false;
+      println(this.fontName);
+    }
+  }
 }
