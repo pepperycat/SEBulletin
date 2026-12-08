@@ -228,16 +228,3 @@ void mouseDragged () {
 void mouseReleased() {
   elementBeingDragged = false;
 }
-
-
-//if enter is pressed why entering a text
-//this only partly works rn but I'm too lazy to explain why it doesn't
-void keyPressed() { 
-  if ((key == ENTER || key == RETURN) && textClicked) {
-    textClicked = false;
-    allTexts.add(new Text(selectionOrder ,"", autoLenWid.x, black, allTexts.size(), autoFont));
-    selectionOrder++;
-    userTexts.setText("");
-    clickedText = allTexts.get(allTexts.size() - 1);
-  }
-}
