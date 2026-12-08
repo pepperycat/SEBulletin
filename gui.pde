@@ -246,7 +246,7 @@ public void exportButtonClicked(GButton source, GEvent event) { //_CODE_:exportB
 } //_CODE_:exportButton:298792:
 
 public void textChanged(GTextField source, GEvent event) { //_CODE_:userTexts:374617:
-  if (event == GEvent.ENTERED) {
+  if (event == GEvent.ENTERED && !userTexts.getText().equals("")) {
     textClicked = false;
     allTexts.add(new Text(selectionOrder ,"", autoLenWid.x, black, allTexts.size(), autoFont));
     selectionOrder++;
