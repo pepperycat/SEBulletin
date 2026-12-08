@@ -37,6 +37,7 @@ void setup() {
   size(500, 500);
   background(backgroundCol);
   createGUI();
+  noStroke();
   
   //tldr: Loads all the images and makes them useable
   //grabs all files from "Mr.Schattman Photos" folder and puts it into a File list.
