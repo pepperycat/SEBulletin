@@ -212,14 +212,30 @@ public void templateListClicked(GDropList source, GEvent event) { //_CODE_:templ
 } //_CODE_:templateList:976152:
 
 public void deleteButtonClicked(GButton source, GEvent event) { //_CODE_:deleteButton:293897:
-  //if (shapeSelected) {
+  if(shapeClicked) {
     allShapes.remove(clickedShape);
-  //}
-
-
-
-
-
+    clickedShape = null;
+  }
+  
+  if(imageClicked) {
+    allImages.remove(clickedImage);
+    clickedImage = null;
+  }
+  
+  if(textClicked) {
+    allTexts.remove(clickedText);
+    clickedText = null;
+    userTexts.setText("");
+    if(allTexts.size() <= 0) {
+      textClicked = false;
+      allTexts.add(new Text(selectionOrder ,"", autoLenWid.x, black, allTexts.size(), autoFont));
+      selectionOrder++;
+      userTexts.setText("");
+      clickedText = allTexts.get(allTexts.size() - 1);
+    }
+    
+  }
+  redraw();
 } //_CODE_:deleteButton:293897:
 
 public void clearButtonClicked(GButton source, GEvent event) { //_CODE_:clearButton:635658:
