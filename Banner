@@ -85,38 +85,3 @@ class Banner {
     }
   }
 }
-
-      for(int r = 0; r < rows; r++) {  
-        if(blackOrWhite == 1) {
-          fill(0);
-          square(size*r, 100, size);
-          fill(255);
-          square(size*r, height-size, size);
-        } else {
-          fill(255);
-          square(size*r, 100, size);
-          fill(0);
-          square(size*r, height-size, size);
-        }
-        blackOrWhite *= -1;
-      }
-      
-      for(int c = 0; c < cols; c++) {  
-        if(blackOrWhite == 1) {
-          fill(0);
-          square(this.xPos, 100+size*c, size);
-          fill(255);
-          square(width-size, 100+size*c, size);
-        } else {
-          fill(255);
-          square(this.xPos, 100+size*c, size);
-          fill(0);
-          square(width-size, 100+size*c, size);
-        }
-        blackOrWhite *= -1;
-      }
-      
-      
-    }
-  }
-}
