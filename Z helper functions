@@ -1,0 +1,58 @@
+boolean mouseAndShapeAreCloseEnough(Shape s) {
+  // this is just a quick way to measure distance so it's pretty bad. 
+  boolean xCloseEnough = abs(mouseX - s.pos.x) < (s.size)/2 ;
+  boolean yCloseEnough = abs(mouseY - s.pos.y) < (s.size)/2 ;
+  if (xCloseEnough && yCloseEnough) {
+    return true;
+  }
+  else {
+    return false;
+  }
+}
+
+boolean mouseAndTextAreCloseEnough(Text t) {
+  // this is just a quick way to measure distance so it's pretty bad.
+  boolean xCloseEnough = abs(mouseX - t.pos.x) < (t.size)/2 ;
+  boolean yCloseEnough = abs(mouseY - t.pos.y) < (t.size)/2 ;
+  if (xCloseEnough && yCloseEnough) {
+    return true;
+  }
+  else {
+    return false;
+  }
+}
+
+boolean mouseAndImageAreCloseEnough(Image i) {
+  // this is just a quick way to measure distance so it's pretty bad.
+  boolean xCloseEnough = abs(mouseX - i.pos.x) < (i.size)/2 ;
+  boolean yCloseEnough = abs(mouseY - i.pos.y) < (i.size)/2 ;
+  if (xCloseEnough && yCloseEnough) {
+    return true;
+  }
+  else {
+    return false;
+  }
+}
+
+void updateUserTextField(String value) {
+  settingUserText = true;
+  userTexts.setText(value);
+  settingUserText = false;
+}
+
+
+void clear() {
+  allShapes.clear();
+  allTexts.clear();
+  allImages.clear();
+  selectionOrder = 0;
+  userTexts.setText("");
+  shapeClicked = false;
+  textClicked = false;
+  elementBeingDragged = false;
+  selectedShape = null;
+  selectedFont = null;
+  selectedImage = 0;
+  selectedBanner = null;
+  redraw();
+}
