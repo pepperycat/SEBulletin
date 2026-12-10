@@ -7,9 +7,9 @@ class Shape {
   PVector pos;
   float widthNum;
   float lengthNum;
+  float squareDimension;
   float diameter;
   color colour;
-  Boolean isClicked;
   float size; //temporary to calculate distance between mouse-click and shape
   
   
@@ -21,7 +21,7 @@ class Shape {
     this.order = ord;
     this.shapeTag = sTag;
     this.shapeType = type;
-    this.pos = xy;
+    this.pos = xy.copy();
     this.widthNum = widlen.x;
     this.lengthNum = widlen.y;
     this.colour = c;
@@ -51,29 +51,29 @@ class Shape {
     float halfLength = this.lengthNum/2;
     
     ////////////////////////SQUARE////////////////////////
-    if (this.shapeType.equals("square")) {
-      rect(this.pos.x, this.pos.y, this.widthNum, this.lengthNum);
+    if (this.shapeType.equals("Square")) {
+      square(this.pos.x, this.pos.y, this.widthNum);
     }
     
     ////////////////////////RECTANGLE////////////////////////
-    if (this.shapeType.equals("rectangle")) {
+    if (this.shapeType.equals("Rectangle")) {
       rect(this.pos.x, this.pos.y, this.widthNum, this.lengthNum);
     }
 
     ////////////////////////TRIANGLE////////////////////////
-    if (this.shapeType.equals("triangle")) {
+    if (this.shapeType.equals("Triangle")) {
       //bottom left, top, bottom right
       triangle(this.pos.x - halfWidth, this.pos.y + halfLength, this.pos.x, this.pos.y - halfLength,
                this.pos.x + halfWidth, this.pos.y + halfLength);
     }
     
     ////////////////////////OVAL////////////////////////
-    if (this.shapeType.equals("oval")) {
+    if (this.shapeType.equals("Oval")) {
       ellipse(this.pos.x, this.pos.y, this.widthNum, this.lengthNum);
     }
     
     ////////////////////////CIRCLE////////////////////////
-    if (this.shapeType.equals("circle")) {
+    if (this.shapeType.equals("Circle")) {
       circle(this.pos.x, this.pos.y, this.diameter);
       //circle(this.pos.x, this.pos.y, 500);
     }
