@@ -27,9 +27,10 @@ Image clickedImage;   //the image that is being edited
 // if a(n) shape/text/image/background has been clicked
 boolean shapeClicked, textClicked, imageClicked, backgroundClicked;
 boolean elementBeingDragged; //if a(n) shape/text/image/ is being dragged
+boolean settingUserText = false;
 
 ////important! every class should have this field so that selecting overlapping elements won't cause confusion
-int selectionOrder; //I'll probably change the name of this to "numLayers" - Humble
+int selectionOrder; //I'll probably change the name of this to "numLayers"
 
 
 
@@ -72,20 +73,20 @@ void draw() {
   fill(255,232, 200);                  //top rectangle color
   rect(0, 0, xBoard, 100);             //top rectangle
   
+  
+ //if (!dasBanner.bannerType.equals("not selected")) {
+ if (selectedBanner != null) {
+   rectMode(CORNER);
+   dasBanner.drawBanner();
+   noLoop();
+  }
+  
   //if there are shapes to draw, draw all shapes
-  if (selectedShape != null) {
+  if (allShapes.size() > 0) {
     rectMode(CENTER);                  //rectangle center is at parameter coordinates
     ellipseMode(CENTER);               //oval's center is parameter coordinates
     for (Shape s : allShapes){
       s.drawShape();
-    }
-  }
-  
-  //draw all Texts
-  if (allTexts.size() >= 0) {
-    textAlign(CENTER, CENTER);         //Text center is at parameter coordinates
-    for (Text t : allTexts){
-      t.drawText();
     }
   }
   
@@ -96,11 +97,12 @@ void draw() {
     }
   }
   
- //if (!dasBanner.bannerType.equals("not selected")) {
- if (selectedBanner != null) {
-   rectMode(CORNER);
-   dasBanner.drawBanner();
-   noLoop();
+  //draw all Texts
+  if (allTexts.size() >= 0) {
+    textAlign(CENTER, CENTER);         //Text center is at parameter coordinates
+    for (Text t : allTexts){
+      t.drawText();
+    }
   }
 }
 
@@ -172,14 +174,15 @@ void mouseDragged () {
     }
     
     for (Text t : allTexts) {
-      if ( mouseAndTextAreCloseEnough(t) ){
+      if (mouseAndTextAreCloseEnough(t)) {
+    
         clickedText = t;
         textClicked = true;
-        imageClicked = false;
-        shapeClicked = false;
-        //bannerClicked = false;
-        //updateOrder("text", selectionOrder);
-        println("text", t.textTag, " has been dragged");
+    
+        updateUserTextField(t.typing);
+    
+        println("text", t.textTag, " has been clicked");
+        break;
       }
     }
     
