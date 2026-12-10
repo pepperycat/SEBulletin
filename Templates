@@ -1,38 +1,55 @@
+// The Snowman template
 void addSnowman() {
+
+  // This is the first snowball of the snowman, the bottom one
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Circle", new PVector(250, 400), 100, color(255)));
+  // This is always put so shapes can be clicked independantly
   selectionOrder++;
-  
+
+  // This is the second snowball of the snowman, the middle one
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Circle", new PVector(250, 250), 50, color(255)));
   selectionOrder++;
-  
+
+  // This is the top circle, the head
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Circle", new PVector(250, 165), 35, color(255)));
   selectionOrder++;
-  
+
+  // Left eye
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Oval", new PVector(237, 160), new PVector(10, 20), color(0)));
   selectionOrder++;
-  
+
+  // Right eye
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Oval", new PVector(263, 160), new PVector(10, 20), color(0)));
   selectionOrder++;
-  
-  int xButtons = 215;
+
+  // y value of snowman buttons
+  int yButtons = 215;
+  // Procedurly creates 8 buttons
   for(int i = 0; i < 8; i++) {
+    // Buttons
     allShapes.add(new Shape(selectionOrder, allShapes.size(), "Circle", new PVector(250, xButtons), 5, color(0)));
     selectionOrder++;
+    // If the buttons are crossing the circles, then add a bit more to y-values so it looks good
     if(i == 2)
-      xButtons += 35;
+      yButtons += 35;
     
+    // Else, add this amount to yButtons for the circles
     else
-      xButtons += 30;
+      yButtons += 30;
   }
-  
+
+  // Creates the left arm
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(175, 250), new PVector(50, 10), color(137, 81, 41)));
   selectionOrder++;
-  
+
+  // Creates the right arm
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(325, 250), new PVector(50, 10), color(137, 81, 41)));
   selectionOrder++;
-  
+
+  // Creates the "Winter Jam" text
   Text thisText = new Text(selectionOrder, "Winter Jam!", 30, color(255), allTexts.size(), "Arial");
   allTexts.add(thisText);
+  // These set the position of the text
   thisText.pos.x = 250;
   thisText.pos.y = 50;
   
@@ -40,85 +57,107 @@ void addSnowman() {
   
 }
   
-
+// This is the math template
 void addMath() {
+  // Was supposed to set board width and height, doesn't work
   xBoard = 700;
   yBoard = 700;
+  // This is the title text, which says what this board is for. Also creates thisText to be used for all other text instances
   Text thisText = new Text(selectionOrder, "Geometry Class", 30, color(0), allTexts.size(), "Arial");
   allTexts.add(thisText);
+  // These are here in all texts in order to set the position of the text
   thisText.pos.x = 250;
   thisText.pos.y = 50;
   selectionOrder++;
-  
+
+  // This creates the circle example
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Circle", new PVector(200, 200), 37.5, color(17, 160, 200)));
   selectionOrder++;
+  // This creates a line out  of a rectangle
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(200, 200), new PVector(75, 0), color(0)));
   selectionOrder++;
-  
+
+  // Creates the diameter text
   thisText = new Text(selectionOrder, "Diameter is 75 units", 20, color(0), allTexts.size(), "Arial");
   allTexts.add(thisText);
   thisText.pos.x = 200;
   thisText.pos.y = 250;
   selectionOrder++;
-  
+
+  // Creates the triangle example
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Triangle", new PVector(300, 400), new PVector(100, 45), color(255, 0, 255)));
   selectionOrder++;
+  // Creates the line for height using a rectangle
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(300, 400), new PVector(0,45), color(0)));
   selectionOrder++;
-  
+
+  // Creates the height text
   thisText = new Text(selectionOrder, "45 units", 10, color(0), allTexts.size(), "Arial");
   allTexts.add(thisText);
   thisText.pos.x = 320;
   thisText.pos.y = 415;
   selectionOrder++;
-  
+
+  // Creates the base length text
   thisText = (new Text(selectionOrder, "100 units", 15, color(0), allTexts.size(), "Arial"));
   allTexts.add(thisText);
   thisText.pos.x = 300;
   thisText.pos.y = 427;
   selectionOrder++;
-  
+
+  // Creates the word example of how to find area of a triangle
   thisText = (new Text(selectionOrder, "Area = base times height all divided by 2", 20, color(0), allTexts.size(), "Times New Roman"));
   allTexts.add(thisText);
   thisText.pos.x = 300;
   thisText.pos.y = 350;
   selectionOrder++;
-  
+
+  // Creates the seperating border
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(250, 300), new PVector(500,0), color(0)));
   selectionOrder++;
+  // Another way to try to make width and length of board increase, no good
   xBoard += 200;
   yBoard += 200;
 }
 
 
-
+// What creates the rocket template
 void addRocket() {
+  // Creates the rocket tip
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Triangle", new PVector(150, 200), new PVector(45,50), color(255, 215, 0)));
   selectionOrder++;
-  
+
+  // Creates the left rocket thruster
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Triangle", new PVector(172.5, 325), new PVector(25,30), color(255, 215, 0)));
   selectionOrder++;
-  
+
+  // Creates the right rocket thruster
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Triangle", new PVector(127.5, 325), new PVector(25,30), color(255, 215, 0)));
   selectionOrder++;
-  
+
+  // Creates the rocket body
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(150, 275), new PVector(45,100), color(255, 255, 225)));
   selectionOrder++;
-  
+
+  // Creates the rocket launch pad
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(250.5, 385), new PVector(300,100), color(255)));
   selectionOrder++;
-  
+
+  // Creates the left support leg
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(175, 467.5), new PVector(25,67), color(255)));
   selectionOrder++;
-  
+
+  // Creates the right support leg
   allShapes.add(new Shape(selectionOrder, allShapes.size(), "Rectangle", new PVector(326, 467.5), new PVector(25,67), color(255)));
   selectionOrder++;
-  
+
+  // Creates thisText to be used for all texts, also creates a nice message
   Text thisText = new Text(selectionOrder, "YOU CAN DO IT!!", 20, color(255, 215, 0), allTexts.size(), "Arial");
   allTexts.add(thisText);
   thisText.pos = new PVector(275, 250);
   selectionOrder++;
-  
+
+  // Creates the continuation of the message
   thisText = new Text(selectionOrder, "SO TAKE OFF LIKE A ROCKET!!", 20, color(255, 215, 0), allTexts.size(), "Arial");
   allTexts.add(thisText);
   thisText.pos = new PVector(325, 275);
